@@ -1,4 +1,4 @@
-import 'dotenv/config'; 
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import connectDB from './config/db.js';
@@ -20,7 +20,7 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-app.use('/api/user', userRoutes)
+app.use('/api/user', userRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
