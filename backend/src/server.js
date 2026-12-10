@@ -21,6 +21,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/user', userRoutes);
+app.use('/api/product', productRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);

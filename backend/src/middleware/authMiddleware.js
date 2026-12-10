@@ -30,7 +30,8 @@ export const protect = async (req, res, next) => {
         req.user = {
             id: user._id,
             name: user.name,
-            email: user.email
+            email: user.email,
+            isAdmin: user.isAdmin
         }
 
         next();
@@ -39,4 +40,14 @@ export const protect = async (req, res, next) => {
             message: 'Not authorized. Invalid or expired token.',
         })
     }
+}
+
+export const admin = (req, res, next) => {
+    if (req.user && req.user.isAdmin) {
+        next();
+    }
+
+    return res.status(403).json({
+        message: 'Access denied. Admins only.',
+    });
 }

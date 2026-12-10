@@ -19,6 +19,10 @@ const userSchema = new mongoose.Schema(
             required: true,
             select: false
         },
+        isAdmin: {
+            type: Boolean,
+            default: false
+        }
     },
     {
         timestamps: true,
